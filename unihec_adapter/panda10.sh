@@ -5,7 +5,7 @@
 set -uo pipefail
 SCENES=${1:-"1 2 3 4 5 6 7 8 9"}; GPU=${2:-1}
 KALIB=$HOME/Workspace/RSS27/baselines/Kalib
-OUT=/data0/haebeom/RSS27/kalib/panda10
+OUT=${OUT:-/data0/haebeom/RSS27/kalib/panda10_nocam}   # scene server without camera hardware on the hand (2026-11-29); panda10: with the bracket
 source $HOME/Workspace/RSS27/UniHeC/outputs/s101/env.sh
 mkdir -p $OUT
 D="docker run --rm --network host -u $(id -u):$(id -g) -e HOME=/tmp -e OMP_NUM_THREADS=8 -e KALIB_SIM_URL=${KALIB_SIM_URL:-http://127.0.0.1:8774} -e TORCH_HOME=/data0/haebeom/RSS27/kalib/torch_home \

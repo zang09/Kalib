@@ -26,7 +26,7 @@ from scipy.spatial.transform import Rotation
 
 from make_sequence import HOME, links, post, project
 
-URDF = "/unihec/assets/urdf/panda_2f85/panda_2f85.urdf"
+URDF = "/unihec/assets/urdf/panda_2f85/panda_2f85_nocam.urdf"   # no camera hardware on the hand, as the scene server renders (2026-11-29)
 LOW = np.array([-2.8973, -1.7628, -2.8973, -3.0718, -2.8973, -0.0175, -2.8973])
 HIGH = np.array([2.8973, 1.7628, 2.8973, -0.0698, 2.8973, 3.7525, 2.8973])
 ABOVE = ["panda_link3", "panda_link4", "panda_link5", "panda_link6", "panda_link7", "panda_link8", "tcp",
