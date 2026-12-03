@@ -28,9 +28,13 @@ class R1ProMesh:
 
     def first_hit(self, L, origin, target, skip=()):
         """L: 링크 포즈 (torso_link4 좌표, R1ProFK.links); origin -> target 광선의 첫 교차 거리, 광선 길이"""
+        return self.hit(L, origin, target, skip)[:2]
+
+    def hit(self, L, origin, target, skip=()):
+        """the same, and the link first hit: (distance, ray length, link)"""
         d = target - origin
         n = np.linalg.norm(d); d = d / n
-        best = np.inf
+        best, who = np.inf, None
         for link, m in self.parts:
             if link in skip:
                 continue
@@ -44,5 +48,7 @@ class R1ProMesh:
                 continue
             loc, _, _ = m.ray.intersects_location([o], [dd])
             if len(loc):
-                best = min(best, float(np.min(np.linalg.norm(loc - o, axis=1))))
-        return best, float(n)
+                h = float(np.min(np.linalg.norm(loc - o, axis=1)))
+                if h < best:
+                    best, who = h, link
+        return best, float(n), who
